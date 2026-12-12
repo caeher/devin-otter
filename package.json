@@ -1,0 +1,16 @@
+{
+  "name": "devin-otter-ship-it",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Devin Otter: Ship It! — 2D platformer built with Phaser 3 + TypeScript",
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "start": "npm run build && npx serve .",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "devDependencies": {
+    "phaser": "3.90.0",
+    "typescript": "^5.9.0"
+  }
+}
