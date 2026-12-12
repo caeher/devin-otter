@@ -1,0 +1,412 @@
+{
+  "game": "Devin Otter: Ship It!",
+  "version": "1.0.0",
+  "image_model": "gpt-image-2.6-flare",
+  "style": "2D plush-illustrated indie platformer, dark #0D0D09 outlines, caramel otter, Cognition blues/greens",
+  "conventions": {
+    "facing": "All characters face RIGHT except enemy_bug and boss_monolith which face LEFT (toward the player); flip horizontally for the other direction.",
+    "spritesheets": "Horizontal strips / grids, row-major, no spacing or margin. Hero frames are bottom-center anchored (feet on the bottom edge of every 256x256 cell).",
+    "palette": {
+      "ink": "#0D0D09",
+      "fur": "#965935",
+      "furShadow": "#7B4323",
+      "cream": "#C9A77E",
+      "blue": "#317CFF",
+      "blueDark": "#005FCC",
+      "green": "#00EC7E",
+      "greenDark": "#00A558",
+      "red": "#F53B3A",
+      "orange": "#F58E3A",
+      "purple": "#956CDE",
+      "bg": "#F7F7F7"
+    },
+    "font": "assets/fonts/TitanOne-Regular.ttf (SIL OFL) for HUD/score text"
+  },
+  "files": [
+    {
+      "path": "assets/backgrounds/bg_mid_office.png",
+      "bytes": 1289255,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "assets/backgrounds/bg_sky_grid.png",
+      "bytes": 1246431,
+      "width": 1920,
+      "height": 1088
+    },
+    {
+      "path": "assets/brand/Cognition_Symbol.png",
+      "bytes": 7140,
+      "width": 243,
+      "height": 278
+    },
+    {
+      "path": "assets/brand/Devin_Primary_Logo.png",
+      "bytes": 16371,
+      "width": 1025,
+      "height": 240
+    },
+    {
+      "path": "assets/brand/Devin_Symbol.png",
+      "bytes": 4520,
+      "width": 211,
+      "height": 240
+    },
+    {
+      "path": "assets/fonts/TitanOne-Regular.ttf",
+      "bytes": 52708
+    },
+    {
+      "path": "assets/fx/fx_agent_aura_sheet.png",
+      "bytes": 162542,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "fps": 12,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/fx/fx_merged_stamp.png",
+      "bytes": 101642,
+      "width": 916,
+      "height": 400
+    },
+    {
+      "path": "assets/fx/fx_pickup_sparkle_sheet.png",
+      "bytes": 49591,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "fps": 12,
+        "loop": false,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/fx/fx_squash_poof_sheet.png",
+      "bytes": 50780,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "fps": 12,
+        "loop": false,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/items/item_coffee.png",
+      "bytes": 17799,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "assets/items/item_coffee_sheet.png",
+      "bytes": 70299,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "fps": 12,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/items/item_devin_token.png",
+      "bytes": 23571,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "assets/items/item_devin_token_sheet.png",
+      "bytes": 83036,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "fps": 12,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/items/item_test_pass.png",
+      "bytes": 26150,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "assets/items/item_test_pass_sheet.png",
+      "bytes": 102684,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 128,
+        "frameHeight": 128,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "fps": 12,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/props/prop_laptop_checkpoint.png",
+      "bytes": 38091,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "path": "assets/props/prop_merge_gate.png",
+      "bytes": 88370,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "assets/sprites/boss_monolith_sheet.png",
+      "bytes": 643623,
+      "width": 1280,
+      "height": 320,
+      "spritesheet": {
+        "frameWidth": 320,
+        "frameHeight": 320,
+        "cols": 4,
+        "rows": 1,
+        "frames": 4,
+        "fps": 8,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/enemy_bug_sheet.png",
+      "bytes": 135966,
+      "width": 768,
+      "height": 192,
+      "spritesheet": {
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "cols": 4,
+        "rows": 1,
+        "frames": 4,
+        "fps": 10,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/enemy_conflict_sheet.png",
+      "bytes": 170896,
+      "width": 768,
+      "height": 192,
+      "spritesheet": {
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "cols": 4,
+        "rows": 1,
+        "frames": 4,
+        "fps": 10,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "center"
+      }
+    },
+    {
+      "path": "assets/sprites/otter_attack_sheet.png",
+      "bytes": 324012,
+      "width": 1024,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 256,
+        "frameHeight": 256,
+        "cols": 4,
+        "rows": 1,
+        "frames": 4,
+        "fps": 14,
+        "loop": false,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/otter_hurt_sheet.png",
+      "bytes": 148120,
+      "width": 512,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 256,
+        "frameHeight": 256,
+        "cols": 2,
+        "rows": 1,
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/otter_idle_sheet.png",
+      "bytes": 291974,
+      "width": 1024,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 256,
+        "frameHeight": 256,
+        "cols": 4,
+        "rows": 1,
+        "frames": 4,
+        "fps": 8,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/otter_jump_sheet.png",
+      "bytes": 200205,
+      "width": 768,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 256,
+        "frameHeight": 256,
+        "cols": 3,
+        "rows": 1,
+        "frames": 3,
+        "fps": 8,
+        "loop": false,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/otter_master.png",
+      "bytes": 293785,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/sprites/otter_run_sheet.png",
+      "bytes": 442659,
+      "width": 1536,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 256,
+        "frameHeight": 256,
+        "cols": 6,
+        "rows": 1,
+        "frames": 6,
+        "fps": 12,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/sprites/otter_victory_sheet.png",
+      "bytes": 289457,
+      "width": 1024,
+      "height": 256,
+      "spritesheet": {
+        "frameWidth": 256,
+        "frameHeight": 256,
+        "cols": 4,
+        "rows": 1,
+        "frames": 4,
+        "fps": 8,
+        "loop": true,
+        "order": "row-major",
+        "anchor": "bottom-center"
+      }
+    },
+    {
+      "path": "assets/tiles/tile_ground.png",
+      "bytes": 67471,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "assets/tiles/tile_platform.png",
+      "bytes": 23578,
+      "width": 256,
+      "height": 128
+    },
+    {
+      "path": "assets/ui/logo_emblem.png",
+      "bytes": 363033,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/ui/title_logo.png",
+      "bytes": 422055,
+      "width": 1701,
+      "height": 487
+    },
+    {
+      "path": "assets/ui/ui_button_disabled.png",
+      "bytes": 35584,
+      "width": 480,
+      "height": 183
+    },
+    {
+      "path": "assets/ui/ui_button_normal.png",
+      "bytes": 78724,
+      "width": 480,
+      "height": 183
+    },
+    {
+      "path": "assets/ui/ui_button_pressed.png",
+      "bytes": 67870,
+      "width": 480,
+      "height": 183
+    },
+    {
+      "path": "assets/ui/ui_heart_empty.png",
+      "bytes": 6252,
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "assets/ui/ui_heart_full.png",
+      "bytes": 9764,
+      "width": 96,
+      "height": 96
+    }
+  ]
+}
