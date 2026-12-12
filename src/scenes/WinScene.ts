@@ -11,6 +11,18 @@ export class WinScene extends Phaser.Scene {
   create(): void {
     addMenuBackground(this);
     this.cameras.main.fadeIn(400, 247, 247, 247);
+    this.add.particles(0, -20, K.sparkle, {
+      frame: [2, 3, 4, 5],
+      x: { min: 0, max: WIDTH },
+      speedY: { min: 100, max: 300 },
+      speedX: { min: -80, max: 80 },
+      gravityY: 200,
+      lifespan: 3500,
+      scale: { start: 0.6, end: 0.2 },
+      tint: [0xffffff, HEX.green, HEX.blue, 0xffe066],
+      frequency: 90,
+      quantity: 2,
+    });
     const score = this.registry.get('score') as number;
     const record = saveHiscore(score);
     sfx.merge();
@@ -39,23 +51,10 @@ export class WinScene extends Phaser.Scene {
       onComplete: () => this.cameras.main.shake(250, 0.01),
     });
 
-    const emitter = this.add.particles(0, -20, K.sparkle, {
-      frame: [2, 3, 4, 5],
-      x: { min: 0, max: WIDTH },
-      speedY: { min: 100, max: 300 },
-      speedX: { min: -80, max: 80 },
-      gravityY: 200,
-      lifespan: 3500,
-      scale: { start: 0.6, end: 0.2 },
-      tint: [HEX.blue, HEX.green, HEX.red, HEX.orange, HEX.purple],
-      frequency: 90,
-      quantity: 2,
-    });
-    emitter.setDepth(5);
 
     makeButton(this, WIDTH / 2, 590, 'JUGAR DE NUEVO', () => this.scene.start('TitleScene'), 0.56, 30);
 
-    this.add.image(WIDTH / 2 - 60, HEIGHT - 22, K.devinSymbol).setOrigin(0.5, 1).setScale(0.18);
-    this.add.image(WIDTH / 2 + 60, HEIGHT - 22, K.cognitionSymbol).setOrigin(0.5, 1).setScale(0.16);
+    this.add.image(28, 24, K.devinSymbol).setOrigin(0, 0).setScale(0.2).setAlpha(0.85);
+    this.add.image(WIDTH - 28, 24, K.cognitionSymbol).setOrigin(1, 0).setScale(0.17).setAlpha(0.85);
   }
 }
