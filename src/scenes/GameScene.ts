@@ -19,7 +19,7 @@ import {
 import { K } from '../manifest.js';
 import { LEVELS, LevelDef, MoverDef } from '../levels.js';
 import { sfx } from '../audio.js';
-import { touch } from '../input.js';
+import { isTouchDevice, touch } from '../input.js';
 import { Boss } from '../objects/Boss.js';
 
 type Sprite = Phaser.Physics.Arcade.Sprite;
@@ -132,9 +132,23 @@ export class GameScene extends Phaser.Scene {
     this.checkpoints = this.physics.add.staticGroup();
     this.shockwaves = this.physics.add.group({ allowGravity: false });
 
+    if (!this.anims.exists('shockwave')) {
+      // ground shockwave: first frames of fx_squash_poof looped (tinted orange)
+      this.anims.create({ key: 'shockwave', frames: this.anims.generateFrameNumbers(K.poof, { start: 0, end: 3 }), frameRate: 16, repeat: -1 });
+    }
     this.buildTiles();
     this.level.movers.forEach((m) => this.createMover(m));
     this.spawnEntities();
+    const touchUi = isTouchDevice(this.game);
+    for (const h of this.level.hints) {
+      const text = touchUi
+        ? h.text.replace('← → / A D para moverte · ESPACIO para saltar', '< > para moverte · SALTO para saltar').replace(/\bX\b/g, 'DEBUG')
+        : h.text;
+      this.add
+        .text(h.col * TILE, h.row * TILE, text, textStyle(24, COLORS.blueDark, { stroke: '#FFFFFF', strokeThickness: 6 }))
+        .setOrigin(0.5)
+        .setDepth(4);
+    }
     this.createPlayer();
     this.createColliders();
     this.createInput();
@@ -176,6 +190,8 @@ export class GameScene extends Phaser.Scene {
       .setOrigin(0, 0)
       .setTileScale(k)
       .setScrollFactor(0.4, 0)
+      .setTint(0xdfe8f7)
+      .setAlpha(0.72)
       .setDepth(1);
   }
 
@@ -772,7 +788,7 @@ export class GameScene extends Phaser.Scene {
       lifespan: 2600,
       scale: { start: 0.7, end: 0.25 },
       rotate: { min: 0, max: 360 },
-      tint: [HEX.blue, HEX.green, HEX.red, HEX.orange, HEX.purple, 0xffffff],
+      tint: [0xffffff, HEX.green, HEX.blue, 0xffe066],
       quantity: 6,
       frequency: 40,
       emitting: true,
@@ -797,14 +813,14 @@ export class GameScene extends Phaser.Scene {
 
     const cam = this.cameras.main;
     cam.stopFollow();
-    cam.pan(Math.max(arenaX + WIDTH / 2, Math.min(this.player.x, this.worldW - WIDTH / 2)), HEIGHT / 2, 700, 'Sine.InOut');
+    cam.pan(Math.min(arenaX + WIDTH / 2, this.worldW - WIDTH / 2), HEIGHT / 2, 700, 'Sine.easeInOut');
     cam.once(Phaser.Cameras.Scene2D.Events.PAN_COMPLETE, () => {
       cam.setBounds(arenaX, 0, this.worldW - arenaX, HEIGHT);
       cam.startFollow(this.player, true, 0.12, 0.12);
     });
 
     const floorY = GROUND_TOP_ROW * TILE;
-    const boss = new Boss(this, this.worldW - TILE * 4, floorY, arenaX + 160, this.worldW - 140, {
+    const boss = new Boss(this, this.worldW - 230, floorY, arenaX + 160, this.worldW - 140, {
       getPlayerX: () => this.player.x,
       onSlam: (b, count) => this.bossSlam(b, count),
       onDefeated: (b) => this.bossDefeated(b),
@@ -839,11 +855,11 @@ export class GameScene extends Phaser.Scene {
     this.cameras.main.shake(250, 0.012);
     const dirs = count % 3 === 0 ? [-1, 1] : [Math.sign(this.player.x - boss.x) || -1];
     for (const d of dirs) {
-      const sw = this.shockwaves.create(boss.x + d * 90, floorY, K.aura) as Sprite;
-      sw.setOrigin(0.5, 0.78).setScale(1.3, 0.55).setTint(HEX.orange).setBlendMode(Phaser.BlendModes.ADD).setDepth(9);
-      sw.play(K.aura);
+      const sw = this.shockwaves.create(boss.x + d * 110, floorY + 6, K.poof) as Sprite;
+      sw.setOrigin(0.5, 0.8).setScale(1, 0.8).setFlipX(d < 0).setTint(HEX.orange).setDepth(9);
+      sw.play('shockwave');
       const b = sw.body as ArcadeBody;
-      b.setSize(70, 36).setOffset(29, 64);
+      b.setSize(80, 56).setOffset(24, 46);
       b.setVelocityX(d * (430 + (10 - boss.hp) * 12));
       sw.setData('trail', 0);
     }
@@ -895,7 +911,7 @@ export class GameScene extends Phaser.Scene {
       }
       const t = (sw.getData('trail') as number) + 1;
       sw.setData('trail', t);
-      if (t % 7 === 0) this.puff(sw.x, sw.y, 0.35, HEX.orange);
+      if (t % 6 === 0) this.puff(sw.x, sw.y - 6, 0.45, HEX.red);
     }
   }
 

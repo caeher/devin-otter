@@ -22,8 +22,15 @@ export interface MoverDef {
   period: number;
 }
 
+export interface HintDef {
+  col: number;
+  row: number;
+  text: string;
+}
+
 export interface LevelDef {
   index: number;
+  hints: HintDef[];
   name: string;
   subtitle: string;
   grid: string[];
@@ -35,6 +42,7 @@ export interface LevelDef {
 class LevelBuilder {
   readonly cells: TileChar[][];
   readonly movers: MoverDef[] = [];
+  readonly hints: HintDef[] = [];
 
   constructor(readonly cols: number) {
     this.cells = Array.from({ length: ROWS }, () => Array<TileChar>(cols).fill('.'));
@@ -62,13 +70,18 @@ class LevelBuilder {
     return this;
   }
 
+  hint(col: number, row: number, text: string): this {
+    this.hints.push({ col, row, text });
+    return this;
+  }
+
   mover(m: MoverDef): this {
     this.movers.push(m);
     return this;
   }
 
   build(index: number, name: string, subtitle: string, arenaCol?: number): LevelDef {
-    return { index, name, subtitle, grid: this.cells.map((r) => r.join('')), movers: this.movers, arenaCol };
+    return { index, name, subtitle, grid: this.cells.map((r) => r.join('')), movers: this.movers, hints: this.hints, arenaCol };
   }
 }
 
@@ -77,6 +90,12 @@ function sprint1(): LevelDef {
   const L = new LevelBuilder(118);
   L.ground(0, 30)
     .put('P', 3, 7)
+    .hint(6, 6, '← → / A D para moverte · ESPACIO para saltar')
+    .hint(15, 3, 'Salta encima de los bugs o usa X para depurarlos')
+    .hint(23, 2, 'Pulsa salto en el aire: ¡doble salto!')
+    .hint(35, 3, 'Café ☕ llena la barra FOCUS → AGENT MODE')
+    .hint(58, 3, 'Laptop = checkpoint')
+    .hint(64, 2, 'Los Merge Conflicts solo caen con X')
     .line('t', 7, 7, 4)
     .put('B', 15, 7)
     .plat(18, 6, 3)
@@ -175,13 +194,14 @@ function sprint2(): LevelDef {
 /* ───────────────────────── Sprint 3 – Production ───────────────────────── */
 function sprint3(): LevelDef {
   const arena = 36;
-  const L = new LevelBuilder(arena + 24);
+  // arena is 18 tiles (1296 px) so the whole fight fits on one screen
+  const L = new LevelBuilder(arena + 18);
   L.ground(0, 13)
     .put('P', 2, 7)
     .put('C', 9, 5)
     .line('t', 5, 7, 3)
     .mover({ col: 15, row: 7, len: 2, dx: 3, period: 1.8 })
-    .ground(21, arena + 23)
+    .ground(21, arena + 17)
     .put('B', 24, 7)
     .plat(26, 5, 3)
     .put('c', 27, 4)
@@ -189,9 +209,10 @@ function sprint3(): LevelDef {
     .put('K', 33, 7)
     .put('c', 34, 7)
     // arena
-    .plat(arena + 4, 5, 3)
-    .plat(arena + 13, 5, 3)
-    .put('o', arena + 5, 4);
+    .plat(arena + 3, 5, 3)
+    .plat(arena + 11, 5, 3)
+    .put('o', arena + 4, 4)
+    .put('o', arena + 12, 4);
   return L.build(3, 'Sprint 3 – Production', '¡Derrota al Legacy Monolith!', arena);
 }
 
