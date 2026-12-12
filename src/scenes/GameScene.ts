@@ -64,11 +64,12 @@ export class GameScene extends Phaser.Scene {
     left: Phaser.Input.Keyboard.Key[];
     right: Phaser.Input.Keyboard.Key[];
     jump: Phaser.Input.Keyboard.Key[];
-    attack: Phaser.Input.Keyboard.Key[];
   };
 
   // player state
   private facing = 1;
+  private jumpQueued = false;
+  private attackQueued = false;
   private jumpsUsed = 0;
   private lastGroundedAt = -Infinity;
   private jumpBufferedAt = -Infinity;
@@ -94,6 +95,7 @@ export class GameScene extends Phaser.Scene {
     this.movers = [];
     this.player = undefined as unknown as Sprite; // scene instances are reused between sprints
     this.facing = 1;
+    this.jumpQueued = this.attackQueued = false;
     this.jumpsUsed = 0;
     this.attacking = false;
     this.hurtUntil = this.invulnUntil = this.agentUntil = 0;
@@ -435,17 +437,20 @@ export class GameScene extends Phaser.Scene {
       left: [k(C.LEFT), k(C.A)],
       right: [k(C.RIGHT), k(C.D)],
       jump: [k(C.SPACE), k(C.UP), k(C.W)],
-      attack: [k(C.X), k(C.J)],
     };
     kb.addCapture([C.SPACE, C.UP, C.DOWN, C.LEFT, C.RIGHT]);
+    // Queue presses from DOM events: Key.JustDown misses taps released within the same frame.
+    const jumpCodes = new Set<number>([C.SPACE, C.UP, C.W]);
+    const attackCodes = new Set<number>([C.X, C.J]);
+    kb.on('keydown', (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (jumpCodes.has(e.keyCode)) this.jumpQueued = true;
+      if (attackCodes.has(e.keyCode)) this.attackQueued = true;
+    });
   }
 
   private anyDown(list: Phaser.Input.Keyboard.Key[]): boolean {
     return list.some((key) => key.isDown);
-  }
-  private anyJustDown(list: Phaser.Input.Keyboard.Key[]): boolean {
-    // evaluate all so every key's "just down" flag is consumed
-    return list.map((key) => Phaser.Input.Keyboard.JustDown(key)).some(Boolean);
   }
 
   private get agent(): boolean {
@@ -459,8 +464,9 @@ export class GameScene extends Phaser.Scene {
     const left = this.anyDown(this.keys.left) || touch.left;
     const right = this.anyDown(this.keys.right) || touch.right;
     const jumpHeld = this.anyDown(this.keys.jump) || touch.jump;
-    const jumpPressed = this.anyJustDown(this.keys.jump) || touch.jumpQueued;
-    const attackPressed = this.anyJustDown(this.keys.attack) || touch.attackQueued;
+    const jumpPressed = this.jumpQueued || touch.jumpQueued;
+    const attackPressed = this.attackQueued || touch.attackQueued;
+    this.jumpQueued = this.attackQueued = false;
     touch.jumpQueued = touch.attackQueued = false;
 
     const locked = time < this.hurtUntil;
